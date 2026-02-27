@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormFit Custom — Brand Identity</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --steel: #1c1f24;
+    --iron: #2a2d35;
+    --orange: #ff5c00;
+    --orange-dim: #cc4a00;
+    --white: #f0ece4;
+    --gray: #7a7d85;
+    --grid: #1a1d22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    padding: 40px;
+  }
+
+  h2 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  .page {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    min-height: 100vh;
+    padding: 40px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 80px;
+  }
+
+  /* ══════════════════════════════
+     LOGO VARIANTS
+  ══════════════════════════════ */
+  .logos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+  }
+
+  .logo-card {
+    background: var(--steel);
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--orange);
+  }
+
+  .logo-card.dark {
+    background: var(--black);
+  }
+
+  .logo-card.light {
+    background: var(--white);
+  }
+
+  /* PRIMARY LOGO */
+  .logo-primary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: -4px;
+  }
+
+  .logo-bracket {
+    width: 14px;
+    height: 52px;
+    border: 3px solid var(--orange);
+    border-right: none;
+    margin-right: 8px;
+  }
+
+  .logo-bracket.right {
+    border: 3px solid var(--orange);
+    border-left: none;
+    border-right: 3px solid var(--orange);
+    margin-left: 8px;
+    margin-right: 0;
+  }
+
+  .logo-f {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: -2px;
+  }
+
+  .logo-f span {
+    color: var(--orange);
+  }
+
+  .logo-wordmark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 6px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ICON MARK */
+  .icon-mark svg {
+    width: 100px;
+    height: 100px;
+  }
+
+  /* HORIZONTAL LOCK */
+  .logo-horiz {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-horiz svg {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .logo-horiz-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .logo-horiz-text .name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .logo-horiz-text .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    text-transform: uppercase;
+  }
+
+  /* LIGHT VERSION */
+  .logo-card.light .logo-f,
+  .logo-card.light .logo-wordmark,
+  .logo-card.light .logo-horiz-text .name {
+    color: var(--black);
+  }
+
+  .logo-card.light::before {
+    background: var(--orange);
+  }
+
+  /* ══════════════════════════════
+     COLOR PALETTE
+  ══════════════════════════════ */
+  .palette {
+    display: flex;
+    gap: 2px;
+    height: 120px;
+  }
+
+  .swatch {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+    position: relative;
+  }
+
+  .swatch-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+  }
+
+  .swatch-hex {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    opacity: 0.5;
+    margin-top: 2px;
+  }
+
+  /* ══════════════════════════════
+     TYPOGRAPHY
+  ══════════════════════════════ */
+  .type-showcase {
+    background: var(--steel);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    position: relative;
+  }
+
+  .type-showcase::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--orange);
+  }
+
+  .type-sample h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .type-sample h3 span {
+    color: var(--orange);
+  }
+
+  .type-sample p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-top: 16px;
+    max-width: 320px;
+  }
+
+  .type-sample-mono {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    line-height: 2;
+  }
+
+  .type-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* ══════════════════════════════
+     SOCIAL CARD
+  ══════════════════════════════ */
+  .social-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .fb-cover {
+    background: var(--steel);
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+  }
+
+  .fb-cover-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 20px,
+        rgba(255,92,0,0.04) 20px,
+        rgba(255,92,0,0.04) 21px
+      );
+  }
+
+  .fb-cover-accent {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--orange);
+  }
+
+  .fb-cover-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .fb-cover-content .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 4px;
+    line-height: 0.95;
+    color: var(--white);
+  }
+
+  .fb-cover-content .title span {
+    color: var(--orange);
+    display: block;
+  }
+
+  .fb-cover-content .sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gray);
+    margin-top: 10px;
+    text-transform: uppercase;
+  }
+
+  /* Profile avatar */
+  .fb-profile {
+    background: var(--iron);
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: var(--steel);
+    border: 3px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .profile-circle svg {
+    width: 100px;
+    height: 100px;
+  }
+
+  /* ══════════════════════════════
+     PRODUCT TAG LINE
+  ══════════════════════════════ */
+  .tagline-card {
+    background: var(--orange);
+    padding: 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tagline-card::after {
+    content: 'FORMFIT';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(0,0,0,0.12);
+    letter-spacing: -4px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .tagline-card .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(0,0,0,0.5);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .tagline-card h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 3px;
+    color: var(--black);
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ══════════════════════════════
+     LABEL
+  ══════════════════════════════ */
+  .card-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-top: 8px;
+    padding-left: 4px;
+  }
+</style>
+</head>
+<body class="page">
+
+  <!-- LOGO VARIANTS -->
+  <div class="section">
+    <h2>// Logo Variants</h2>
+    <div class="logos">
+
+      <!-- Primary -->
+      <div class="logo-card">
+        <div class="logo-primary">
+          <div class="logo-mark">
+            <div class="logo-bracket"></div>
+            <div class="logo-f">FORM<span>FIT</span></div>
+            <div class="logo-bracket right"></div>
+          </div>
+          <div class="logo-wordmark">CUSTOM</div>
+          <div class="logo-sub">3D Printed · Shadow Box · Tool Inserts</div>
+        </div>
+        <div class="card-label" style="position:absolute;bottom:12px;left:16px;">Primary — Dark</div>
+      </div>
+
+      <!-- Icon only -->
+      <div class="logo-card dark" style="background:#111;">
+        <div class="icon-mark">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer bracket frame -->
+            <rect x="8" y="8" width="84" height="84" rx="2" stroke="#ff5c00" stroke-width="3" fill="none"/>
+            <!-- Inner grid lines suggesting shadow box -->
+            <line x1="8" y1="35" x2="92" y2="35" stroke="#ff5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="8" y1="65" x2="92" y2="65" stroke="#ff5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="35" y1="8" x2="35" y2="92" stroke="#ff5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="65" y1="8" x2="65" y2="92" stroke="#ff5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Center FF monogram -->
+            <text x="50" y="60" font-family="Bebas Neue, sans-serif" font-size="32" fill="#f0ece4" text-anchor="middle" letter-spacing="1">FF</text>
+            <!-- Corner accents -->
+            <rect x="8" y="8" width="12" height="12" fill="#ff5c00"/>
+            <rect x="80" y="8" width="12" height="12" fill="#ff5c00"/>
+            <rect x="8" y="80" width="12" height="12" fill="#ff5c00"/>
+            <rect x="80" y="80" width="12" height="12" fill="#ff5c00"/>
+          </svg>
+        </div>
+        <div class="card-label" style="margin-top:16px;text-align:center;">Icon Mark</div>
+      </div>
+
+      <!-- Light version -->
+      <div class="logo-card light">
+        <div class="logo-primary">
+          <div class="logo-mark">
+            <div class="logo-bracket"></div>
+            <div class="logo-f" style="color:var(--black);">FORM<span>FIT</span></div>
+            <div class="logo-bracket right"></div>
+          </div>
+          <div class="logo-wordmark" style="color:var(--black);">CUSTOM</div>
+          <div class="logo-sub">3D Printed · Shadow Box · Tool Inserts</div>
+        </div>
+        <div class="card-label" style="position:absolute;bottom:12px;left:16px;color:#aaa;">Primary — Light</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COLOR PALETTE -->
+  <div class="section">
+    <h2>// Color System</h2>
+    <div class="palette">
+      <div class="swatch" style="background:#ff5c00; color:#000;">
+        <div class="swatch-name">FORGE ORANGE</div>
+        <div class="swatch-hex">#FF5C00</div>
+      </div>
+      <div class="swatch" style="background:#0a0a0a; color:#f0ece4;">
+        <div class="swatch-name">VOID BLACK</div>
+        <div class="swatch-hex">#0A0A0A</div>
+      </div>
+      <div class="swatch" style="background:#1c1f24; color:#f0ece4;">
+        <div class="swatch-name">STEEL DARK</div>
+        <div class="swatch-hex">#1C1F24</div>
+      </div>
+      <div class="swatch" style="background:#2a2d35; color:#f0ece4;">
+        <div class="swatch-name">IRON GRAY</div>
+        <div class="swatch-hex">#2A2D35</div>
+      </div>
+      <div class="swatch" style="background:#f0ece4; color:#0a0a0a;">
+        <div class="swatch-name">BONE WHITE</div>
+        <div class="swatch-hex">#F0ECE4</div>
+      </div>
+      <div class="swatch" style="background:#7a7d85; color:#f0ece4;">
+        <div class="swatch-name">MACHINE GRAY</div>
+        <div class="swatch-hex">#7A7D85</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="section">
+    <h2>// Typography</h2>
+    <div class="type-showcase">
+      <div class="type-sample">
+        <div class="type-label">Display — Bebas Neue</div>
+        <h3>EVERY <span>TOOL</span><br>HAS A PLACE</h3>
+        <p>Custom 3D-printed shadow box inserts and tool organizers, precision-made for your exact setup.</p>
+      </div>
+      <div class="type-sample">
+        <div class="type-label">Mono — Share Tech Mono</div>
+        <div class="type-sample-mono">
+          ORDER_ID: #FFC-00142<br>
+          MATERIAL: PLA+ / PETG<br>
+          LAYER_HEIGHT: 0.2mm<br>
+          STATUS: PRINTING...<br>
+          ETA: 3-5 BUSINESS DAYS<br>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL ASSETS -->
+  <div class="section">
+    <h2>// Facebook / Social Assets</h2>
+    <div class="social-cards">
+
+      <!-- FB Cover -->
+      <div class="fb-cover">
+        <div class="fb-cover-bg"></div>
+        <div class="fb-cover-accent"></div>
+        <div class="fb-cover-content">
+          <div class="title">
+            FORM<span>FIT</span>
+            CUSTOM
+          </div>
+          <div class="sub">3D Printed Tool Inserts & Shadow Boxes</div>
+        </div>
+        <div class="card-label" style="position:absolute;bottom:12px;left:16px;">Facebook Cover Preview</div>
+      </div>
+
+      <!-- Profile -->
+      <div class="fb-profile">
+        <div class="profile-circle">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="80" height="80" rx="2" stroke="#ff5c00" stroke-width="2.5" fill="none"/>
+            <line x1="10" y1="37" x2="90" y2="37" stroke="#ff5c00" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="10" y1="63" x2="90" y2="63" stroke="#ff5c00" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="37" y1="10" x2="37" y2="90" stroke="#ff5c00" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="63" y1="10" x2="63" y2="90" stroke="#ff5c00" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="50" y="58" font-family="Bebas Neue, sans-serif" font-size="28" fill="#f0ece4" text-anchor="middle" letter-spacing="1">FF</text>
+            <rect x="10" y="10" width="10" height="10" fill="#ff5c00"/>
+            <rect x="80" y="10" width="10" height="10" fill="#ff5c00"/>
+            <rect x="10" y="80" width="10" height="10" fill="#ff5c00"/>
+            <rect x="80" y="80" width="10" height="10" fill="#ff5c00"/>
+          </svg>
+        </div>
+        <div class="card-label" style="position:absolute;bottom:12px;left:0;right:0;text-align:center;">Profile Picture</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAGLINE -->
+  <div class="section">
+    <h2>// Tagline Options</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;">
+      <div class="tagline-card">
+        <div class="tag">Option A</div>
+        <h1>EVERY TOOL<br>HAS A PLACE.</h1>
+      </div>
+      <div class="tagline-card" style="background:var(--steel);">
+        <div class="tag" style="color:var(--gray);">Option B</div>
+        <h1 style="color:var(--white);">BUILT TO FIT.<br><span style="color:var(--orange);">MADE TO LAST.</span></h1>
+      </div>
+      <div class="tagline-card" style="background:var(--black);border:2px solid var(--orange);">
+        <div class="tag" style="color:var(--gray);">Option C</div>
+        <h1 style="color:var(--white);">PRINTED PERFECT.<br><span style="color:var(--orange);">FIT FOR WORK.</span></h1>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
