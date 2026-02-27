@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 820px; height: 312px; overflow: hidden; }
+.wrap {
+  width: 820px; height: 312px;
+  position: relative;
+  overflow: hidden;
+}
+.black-half {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 340px;
+  background: #0a0a0a;
+  display: flex; align-items: center; padding-left: 48px;
+}
+.orange-half {
+  position: absolute; right: 0; top: 0; bottom: 0; left: 340px;
+  background: #ff5c00;
+  display: flex; align-items: center; padding-left: 48px;
+}
+.divider { position: absolute; left: 340px; top: 0; bottom: 0; width: 8px; background: #fff; z-index: 10; }
+.big-ff {
+  position: absolute; right: 20px; top: -30px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 280px; color: rgba(0,0,0,0.1);
+  letter-spacing: -10px; line-height: 1; pointer-events: none; z-index: 1;
+}
+.left-content { position: relative; z-index: 2; }
+.left-content .eyebrow {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; letter-spacing: 4px; color: #ff5c00; margin-bottom: 6px;
+}
+.left-content .name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 88px; line-height: 0.88; letter-spacing: 2px; color: #fff;
+}
+.right-content { position: relative; z-index: 2; }
+.right-content .word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px; line-height: 1; letter-spacing: 3px; color: #0a0a0a;
+}
+.right-content .tagline {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; letter-spacing: 3px; color: rgba(0,0,0,0.45);
+  margin-top: 10px; line-height: 1.8;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="black-half">
+    <div class="left-content">
+      <div class="eyebrow">FormFit</div>
+      <div class="name">FORM<br>FIT</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="orange-half">
+    <div class="right-content">
+      <div class="word">CUSTOM</div>
+      <div class="tagline">
+        3D PRINTED TOOL INSERTS<br>
+        SHADOW BOXES · STL DESIGN<br>
+        CAD MODELING · CUSTOM PARTS
+      </div>
+    </div>
+  </div>
+  <div class="big-ff">FF</div>
+</div>
+</body>
+</html>

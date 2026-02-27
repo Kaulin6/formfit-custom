@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 820px; height: 312px; overflow: hidden; background: #0d0d0d; }
+.wrap {
+  width: 820px; height: 312px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+.bg-lines {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(-55deg, transparent, transparent 28px, rgba(255,92,0,0.05) 28px, rgba(255,92,0,0.05) 29px);
+}
+.accent-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: #ff5c00; }
+.right-glow {
+  position: absolute; right: -80px; top: -80px;
+  width: 400px; height: 500px;
+  background: radial-gradient(ellipse, rgba(255,92,0,0.18) 0%, transparent 65%);
+}
+.content { position: relative; z-index: 1; padding: 0 56px; }
+.eyebrow {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; letter-spacing: 5px; color: #ff5c00;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 96px; line-height: 0.9; letter-spacing: 3px; color: #f0ece4;
+}
+.title span { color: #ff5c00; }
+.sub {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px; font-weight: 600; letter-spacing: 3px;
+  color: #555; margin-top: 14px; text-transform: uppercase;
+}
+.corner {
+  position: absolute; bottom: 18px; right: 24px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; letter-spacing: 3px; color: #2a2a2a;
+}
+.bottom-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #ff5c00, transparent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bg-lines"></div>
+  <div class="accent-bar"></div>
+  <div class="right-glow"></div>
+  <div class="content">
+    <div class="eyebrow">3D Printed · Shadow Boxes · CAD Design · Custom Parts</div>
+    <div class="title">FORM<span>FIT</span><br>CUSTOM</div>
+    <div class="sub">Every Tool Has a Place</div>
+  </div>
+  <div class="corner">FORMFITCUSTOM.COM</div>
+  <div class="bottom-bar"></div>
+</div>
+</body>
+</html>

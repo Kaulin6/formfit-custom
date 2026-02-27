@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormFit Custom — Social Asset Options</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    font-family: 'Rajdhani', sans-serif;
+    padding: 32px;
+  }
+
+  .label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    margin-top: 40px;
+  }
+
+  .set-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    margin-bottom: 4px;
+    margin-top: 48px;
+  }
+
+  .set-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #555;
+    margin-bottom: 16px;
+  }
+
+  /* ── COVER: 820x312 ratio ≈ 820/312 = 2.63 → use 760x289 ── */
+  .cover {
+    width: 760px;
+    height: 289px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  /* ── PROFILE: 170x170 circle ── */
+  .profile-wrap {
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .profile {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .profile-square {
+    width: 150px;
+    height: 150px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .profile-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #444;
+    line-height: 1.8;
+  }
+
+  /* ════════════════════════════════
+     OPTION A — FORGE ORANGE (original refined)
+  ════════════════════════════════ */
+  .cover-a {
+    background: #0d0d0d;
+  }
+  .cover-a .bg-lines {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(-55deg,
+        transparent, transparent 28px,
+        rgba(255,92,0,0.06) 28px, rgba(255,92,0,0.06) 29px
+      );
+  }
+  .cover-a .accent-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: #ff5c00;
+  }
+  .cover-a .right-glow {
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 300px; height: 400px;
+    background: radial-gradient(ellipse, rgba(255,92,0,0.12) 0%, transparent 70%);
+  }
+  .cover-a .content {
+    position: relative;
+    z-index: 1;
+    padding: 0 48px;
+  }
+  .cover-a .eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #ff5c00;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cover-a .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 0.9;
+    letter-spacing: 3px;
+    color: #f0ece4;
+  }
+  .cover-a .title span { color: #ff5c00; }
+  .cover-a .sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #777;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+  .cover-a .corner-mark {
+    position: absolute;
+    bottom: 20px; right: 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #333;
+  }
+
+  /* Profile A */
+  .profile-a {
+    background: #0d0d0d;
+    border: 3px solid #ff5c00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .profile-a svg { width: 90px; height: 90px; }
+
+  /* ════════════════════════════════
+     OPTION B — ELECTRIC BLUE / MIDNIGHT
+  ════════════════════════════════ */
+  .cover-b {
+    background: #05070f;
+  }
+  .cover-b .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,120,255,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,120,255,0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .cover-b .blue-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0078ff, #00c6ff);
+  }
+  .cover-b .blue-accent {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #0078ff, #00c6ff);
+  }
+  .cover-b .glow {
+    position: absolute;
+    left: 40px; top: 50%;
+    transform: translateY(-50%);
+    width: 200px; height: 200px;
+    background: radial-gradient(ellipse, rgba(0,120,255,0.15) 0%, transparent 70%);
+  }
+  .cover-b .content {
+    position: relative;
+    z-index: 1;
+    padding: 0 52px;
+  }
+  .cover-b .eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #00c6ff;
+    margin-bottom: 6px;
+  }
+  .cover-b .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 0.9;
+    letter-spacing: 3px;
+    color: #e8f0ff;
+  }
+  .cover-b .title span {
+    background: linear-gradient(90deg, #0078ff, #00c6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cover-b .sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #2a4060;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  .profile-b {
+    background: #05070f;
+    border: 2px solid #0078ff;
+    box-shadow: 0 0 20px rgba(0,120,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .profile-b svg { width: 90px; height: 90px; }
+
+  /* ════════════════════════════════
+     OPTION C — CHROME / SILVER INDUSTRIAL
+  ════════════════════════════════ */
+  .cover-c {
+    background: #141414;
+  }
+  .cover-c .brushed {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 3px
+    );
+  }
+  .cover-c .silver-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #fff 0%, #aaa 50%, #fff 100%);
+  }
+  .cover-c .silver-line {
+    position: absolute;
+    bottom: 40px; left: 48px; right: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  }
+  .cover-c .content {
+    position: relative;
+    z-index: 1;
+    padding: 0 52px;
+  }
+  .cover-c .eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .cover-c .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 0.9;
+    letter-spacing: 3px;
+    background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cover-c .title span {
+    background: linear-gradient(180deg, #fff 0%, #ccc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cover-c .sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #444;
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  .profile-c {
+    background: #141414;
+    border: 2px solid #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .profile-c svg { width: 90px; height: 90px; }
+
+  /* ════════════════════════════════
+     OPTION D — ORANGE + BLACK BOLD
+  ════════════════════════════════ */
+  .cover-d {
+    background: #ff5c00;
+  }
+  .cover-d .big-text {
+    position: absolute;
+    right: -10px; top: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 220px;
+    color: rgba(0,0,0,0.12);
+    letter-spacing: -8px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .cover-d .black-block {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 260px;
+    background: #0a0a0a;
+  }
+  .cover-d .content {
+    position: relative;
+    z-index: 1;
+    padding: 0 36px;
+  }
+  .cover-d .eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #ff5c00;
+    margin-bottom: 6px;
+  }
+  .cover-d .title-black {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+  .cover-d .divider {
+    position: absolute;
+    left: 260px; top: 0; bottom: 0;
+    width: 6px;
+    background: #ff5c00;
+    z-index: 2;
+  }
+  .cover-d .right-content {
+    position: absolute;
+    left: 300px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+  .cover-d .right-content .big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: #0a0a0a;
+    letter-spacing: 2px;
+  }
+  .cover-d .right-content .small {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: rgba(0,0,0,0.5);
+    margin-top: 6px;
+  }
+
+  .profile-d {
+    background: #ff5c00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .profile-d svg { width: 90px; height: 90px; }
+
+</style>
+</head>
+<body>
+
+  <!-- ══ OPTION A ══ -->
+  <div class="set-title" style="color:#ff5c00;">OPTION A — FORGE ORANGE</div>
+  <div class="set-desc">// Dark steel · orange accent · industrial precision</div>
+
+  <div class="label">// Facebook Cover (820×312)</div>
+  <div class="cover cover-a">
+    <div class="bg-lines"></div>
+    <div class="accent-bar"></div>
+    <div class="right-glow"></div>
+    <div class="content">
+      <div class="eyebrow">3D Printed Tool Inserts</div>
+      <div class="title">FORM<span>FIT</span><br>CUSTOM</div>
+      <div class="sub">Shadow Boxes · STL Design · Custom Prints</div>
+    </div>
+    <div class="corner-mark">FORMFITCUSTOM.COM</div>
+  </div>
+
+  <div class="label">// Profile Picture</div>
+  <div class="profile-wrap">
+    <div class="profile profile-a">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="12" y="12" width="76" height="76" rx="2" stroke="#ff5c00" stroke-width="2.5" fill="none"/>
+        <line x1="12" y1="38" x2="88" y2="38" stroke="#ff5c00" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="12" y1="62" x2="88" y2="62" stroke="#ff5c00" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="38" y1="12" x2="38" y2="88" stroke="#ff5c00" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="62" y1="12" x2="62" y2="88" stroke="#ff5c00" stroke-width="1" stroke-dasharray="3 3"/>
+        <rect x="12" y="12" width="11" height="11" fill="#ff5c00"/>
+        <rect x="77" y="12" width="11" height="11" fill="#ff5c00"/>
+        <rect x="12" y="77" width="11" height="11" fill="#ff5c00"/>
+        <rect x="77" y="77" width="11" height="11" fill="#ff5c00"/>
+        <text x="50" y="57" font-family="Bebas Neue,sans-serif" font-size="26" fill="#f0ece4" text-anchor="middle" letter-spacing="1">FF</text>
+      </svg>
+    </div>
+    <div class="profile-note">
+      Forge Orange on Void Black<br>
+      Shadow box grid icon mark<br>
+      Orange corner rivets
+    </div>
+  </div>
+
+  <!-- ══ OPTION B ══ -->
+  <div class="set-title" style="color:#00c6ff;">OPTION B — ELECTRIC BLUE</div>
+  <div class="set-desc">// Midnight black · electric blue · tech precision</div>
+
+  <div class="label">// Facebook Cover</div>
+  <div class="cover cover-b">
+    <div class="grid-bg"></div>
+    <div class="blue-bar"></div>
+    <div class="blue-accent"></div>
+    <div class="glow"></div>
+    <div class="content">
+      <div class="eyebrow">3D Printed Tool Inserts</div>
+      <div class="title">FORM<span>FIT</span><br>CUSTOM</div>
+      <div class="sub">Shadow Boxes · STL Design · Custom Prints</div>
+    </div>
+  </div>
+
+  <div class="label">// Profile Picture</div>
+  <div class="profile-wrap">
+    <div class="profile profile-b">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="12" y="12" width="76" height="76" rx="2" stroke="url(#blueGrad)" stroke-width="2.5" fill="none"/>
+        <line x1="12" y1="38" x2="88" y2="38" stroke="#0078ff" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+        <line x1="12" y1="62" x2="88" y2="62" stroke="#0078ff" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+        <line x1="38" y1="12" x2="38" y2="88" stroke="#0078ff" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+        <line x1="62" y1="12" x2="62" y2="88" stroke="#0078ff" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+        <rect x="12" y="12" width="11" height="11" fill="url(#blueGrad)"/>
+        <rect x="77" y="12" width="11" height="11" fill="url(#blueGrad)"/>
+        <rect x="12" y="77" width="11" height="11" fill="url(#blueGrad)"/>
+        <rect x="77" y="77" width="11" height="11" fill="url(#blueGrad)"/>
+        <text x="50" y="57" font-family="Bebas Neue,sans-serif" font-size="26" fill="#e8f0ff" text-anchor="middle" letter-spacing="1">FF</text>
+        <defs>
+          <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0078ff"/>
+            <stop offset="100%" stop-color="#00c6ff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="profile-note">
+      Blue gradient on Midnight Black<br>
+      Grid icon mark with blue corners<br>
+      Glowing border effect
+    </div>
+  </div>
+
+  <!-- ══ OPTION C ══ -->
+  <div class="set-title" style="color:#ccc;">OPTION C — CHROME STEEL</div>
+  <div class="set-desc">// Pure industrial · brushed metal · monochrome</div>
+
+  <div class="label">// Facebook Cover</div>
+  <div class="cover cover-c">
+    <div class="brushed"></div>
+    <div class="silver-bar"></div>
+    <div class="silver-line"></div>
+    <div class="content">
+      <div class="eyebrow">3D Printed Tool Inserts</div>
+      <div class="title">FORM<span>FIT</span><br>CUSTOM</div>
+      <div class="sub">Shadow Boxes · STL Design · Custom Prints</div>
+    </div>
+  </div>
+
+  <div class="label">// Profile Picture</div>
+  <div class="profile-wrap">
+    <div class="profile profile-c">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="12" y="12" width="76" height="76" rx="2" stroke="url(#silverGrad)" stroke-width="2.5" fill="none"/>
+        <line x1="12" y1="38" x2="88" y2="38" stroke="#666" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="12" y1="62" x2="88" y2="62" stroke="#666" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="38" y1="12" x2="38" y2="88" stroke="#666" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="62" y1="12" x2="62" y2="88" stroke="#666" stroke-width="1" stroke-dasharray="3 3"/>
+        <rect x="12" y="12" width="11" height="11" fill="url(#silverGrad)"/>
+        <rect x="77" y="12" width="11" height="11" fill="url(#silverGrad)"/>
+        <rect x="12" y="77" width="11" height="11" fill="url(#silverGrad)"/>
+        <rect x="77" y="77" width="11" height="11" fill="url(#silverGrad)"/>
+        <text x="50" y="57" font-family="Bebas Neue,sans-serif" font-size="26" fill="#ccc" text-anchor="middle" letter-spacing="1">FF</text>
+        <defs>
+          <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="50%" stop-color="#aaa"/>
+            <stop offset="100%" stop-color="#fff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="profile-note">
+      Chrome silver on dark charcoal<br>
+      Brushed metal texture feel<br>
+      No color — pure industrial
+    </div>
+  </div>
+
+  <!-- ══ OPTION D ══ -->
+  <div class="set-title" style="color:#ff5c00;">OPTION D — ORANGE SPLIT BOLD</div>
+  <div class="set-desc">// Black block + orange fill · high contrast · bold statement</div>
+
+  <div class="label">// Facebook Cover</div>
+  <div class="cover cover-d">
+    <div class="big-text">FF</div>
+    <div class="black-block"></div>
+    <div class="divider"></div>
+    <div class="content">
+      <div class="eyebrow">FormFit</div>
+      <div class="title-black">FORM<br>FIT</div>
+    </div>
+    <div class="right-content">
+      <div class="big">CUSTOM</div>
+      <div class="small">3D PRINTED TOOL INSERTS<br>SHADOW BOXES · STL DESIGN</div>
+    </div>
+  </div>
+
+  <div class="label">// Profile Picture</div>
+  <div class="profile-wrap">
+    <div class="profile profile-d">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="0" y="0" width="50" height="100" fill="#0a0a0a"/>
+        <rect x="50" y="0" width="50" height="100" fill="#ff5c00"/>
+        <text x="26" y="62" font-family="Bebas Neue,sans-serif" font-size="42" fill="#ff5c00" text-anchor="middle">F</text>
+        <text x="74" y="62" font-family="Bebas Neue,sans-serif" font-size="42" fill="#0a0a0a" text-anchor="middle">F</text>
+        <rect x="48" y="0" width="4" height="100" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="profile-note">
+      Split black/orange<br>
+      Bold FF monogram<br>
+      Maximum contrast
+    </div>
+  </div>
+
+</body>
+</html>
