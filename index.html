@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormFit Custom — Quote & Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════ */
+:root {
+  --black: #0a0a0a;
+  --steel: #1c1f24;
+  --iron: #2a2d35;
+  --orange: #ff5c00;
+  --orange-dim: #cc4a00;
+  --orange-glow: rgba(255, 92, 0, 0.15);
+  --white: #f0ece4;
+  --gray: #7a7d85;
+  --grid: #1a1d22;
+  --danger: #ff3b3b;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════
+   GRID TEXTURE BACKGROUND
+══════════════════════════════ */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
+.site-header {
+  position: relative;
+  z-index: 10;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--iron);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text .name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.logo-text .name span { color: var(--orange); }
+
+.logo-text .tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.header-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════
+   MAIN CONTAINER
+══════════════════════════════ */
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ══════════════════════════════
+   VIEWS — form / proposal
+══════════════════════════════ */
+.view {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  left: 0;
+}
+
+.view.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+  position: relative;
+}
+
+/* ══════════════════════════════
+   FORM STYLES
+══════════════════════════════ */
+.form-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.form-title span { color: var(--orange); }
+
+.form-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.form-section {
+  margin-bottom: 32px;
+}
+
+.form-section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-left: 2px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  background: var(--steel);
+  border: 1px solid var(--iron);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-glow);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%237a7d85'%3E%3Cpath d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.field select option {
+  background: var(--steel);
+  color: var(--white);
+}
+
+.field-error {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--danger);
+  margin-top: 4px;
+  display: none;
+}
+
+.field.has-error input,
+.field.has-error textarea,
+.field.has-error select {
+  border-color: var(--danger);
+}
+
+.field.has-error .field-error {
+  display: block;
+}
+
+/* ── Toggle switch ── */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--steel);
+  border: 1px solid var(--iron);
+  padding: 14px 16px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.toggle-row:hover {
+  border-color: var(--gray);
+}
+
+.toggle-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.toggle-price {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--orange);
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.toggle-switch {
+  width: 44px;
+  height: 24px;
+  background: var(--iron);
+  border-radius: 12px;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.toggle-switch::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: var(--gray);
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.toggle-row.active .toggle-switch {
+  background: var(--orange);
+}
+
+.toggle-row.active .toggle-switch::after {
+  transform: translateX(20px);
+  background: var(--white);
+}
+
+/* ── File upload ── */
+.file-upload {
+  position: relative;
+  border: 2px dashed var(--iron);
+  border-radius: 2px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.file-upload:hover {
+  border-color: var(--orange);
+  background: rgba(255, 92, 0, 0.03);
+}
+
+.file-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-upload-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--gray);
+}
+
+.file-upload-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.file-upload-preview {
+  margin-top: 12px;
+  display: none;
+}
+
+.file-upload-preview img {
+  max-width: 120px;
+  max-height: 80px;
+  border: 1px solid var(--iron);
+  border-radius: 2px;
+}
+
+.file-upload.has-file {
+  border-color: var(--orange);
+}
+
+.file-upload.has-file .file-upload-preview {
+  display: block;
+}
+
+/* ── Size cards ── */
+.size-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.size-card {
+  background: var(--steel);
+  border: 2px solid var(--iron);
+  border-radius: 2px;
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.size-card:hover {
+  border-color: var(--gray);
+}
+
+.size-card.active {
+  border-color: var(--orange);
+  background: rgba(255, 92, 0, 0.06);
+}
+
+.size-card-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.size-card-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.size-card-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--orange);
+}
+
+/* ── Submit button ── */
+.btn-submit {
+  display: block;
+  width: 100%;
+  padding: 18px 24px;
+  margin-top: 32px;
+  background: var(--orange);
+  border: none;
+  color: var(--black);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.btn-submit:hover {
+  background: var(--orange-dim);
+}
+
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s;
+}
+
+.btn-submit:hover::after {
+  left: 100%;
+}
+
+/* ══════════════════════════════
+   PROPOSAL STYLES
+══════════════════════════════ */
+.proposal {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.proposal-header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--iron);
+}
+
+.proposal-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 4px;
+}
+
+.proposal-bracket {
+  width: 10px;
+  height: 40px;
+  border: 2.5px solid var(--orange);
+  border-right: none;
+}
+
+.proposal-bracket.right {
+  border: 2.5px solid var(--orange);
+  border-left: none;
+}
+
+.proposal-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  letter-spacing: 2px;
+  line-height: 1;
+  padding: 0 8px;
+}
+
+.proposal-logo-text span { color: var(--orange); }
+
+.proposal-custom {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 8px;
+  color: var(--gray);
+  margin-top: -4px;
+}
+
+.proposal-meta {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-top: 16px;
+}
+
+.proposal-meta span {
+  color: var(--orange);
+}
+
+/* ── Client card ── */
+.proposal-client {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 32px;
+}
+
+.proposal-client-info {
+  background: var(--steel);
+  padding: 24px;
+  position: relative;
+}
+
+.proposal-client-info::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--orange);
+}
+
+.proposal-client-photo {
+  background: var(--steel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  overflow: hidden;
+}
+
+.proposal-client-photo img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+.proposal-client-photo.empty {
+  display: none;
+}
+
+.proposal-client-info.full-width {
+  grid-column: 1 / -1;
+}
+
+.client-detail {
+  margin-bottom: 12px;
+}
+
+.client-detail:last-child { margin-bottom: 0; }
+
+.client-detail-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+.client-detail-value {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* ── Quote table ── */
+.quote-section {
+  margin-bottom: 32px;
+}
+
+.quote-section-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.quote-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.quote-table th {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+  text-align: left;
+  padding: 10px 16px;
+  background: var(--steel);
+  border-bottom: 1px solid var(--iron);
+}
+
+.quote-table th:last-child { text-align: right; }
+
+.quote-table td {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--iron);
+  background: rgba(28, 31, 36, 0.5);
+}
+
+.quote-table td:last-child {
+  text-align: right;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  color: var(--white);
+}
+
+.quote-table tr.total-row td {
+  background: var(--steel);
+  border-bottom: none;
+  border-top: 2px solid var(--orange);
+}
+
+.quote-table tr.total-row td:last-child {
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ── Total highlight ── */
+.proposal-total-box {
+  background: var(--orange);
+  padding: 32px;
+  text-align: center;
+  margin: 32px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.proposal-total-box::after {
+  content: 'FORMFIT';
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  color: rgba(0, 0, 0, 0.08);
+  letter-spacing: -2px;
+  pointer-events: none;
+}
+
+.total-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.total-amount {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  color: var(--black);
+  line-height: 1;
+}
+
+.total-note {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(0, 0, 0, 0.4);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* ── Tagline ── */
+.proposal-tagline {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.proposal-tagline h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 4px;
+  color: var(--white);
+}
+
+.proposal-tagline h2 span { color: var(--orange); }
+
+/* ── Buttons ── */
+.proposal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 32px 0;
+}
+
+.btn-approve {
+  padding: 18px 24px;
+  background: var(--orange);
+  border: none;
+  color: var(--black);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  border-radius: 2px;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.btn-approve:hover { background: var(--orange-dim); }
+
+.btn-pdf {
+  padding: 18px 24px;
+  background: var(--steel);
+  border: 2px solid var(--orange);
+  color: var(--orange);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.btn-pdf:hover { background: var(--iron); }
+
+.btn-back {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color 0.2s;
+}
+
+.btn-back:hover { color: var(--orange); }
+
+/* ── Footer ── */
+.proposal-footer {
+  text-align: center;
+  padding-top: 32px;
+  border-top: 1px solid var(--iron);
+  margin-top: 48px;
+}
+
+.proposal-footer p {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gray);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 640px) {
+  .site-header {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .main {
+    padding: 32px 16px 60px;
+  }
+
+  .form-title {
+    font-size: 40px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .size-options {
+    grid-template-columns: 1fr;
+  }
+
+  .proposal-client {
+    grid-template-columns: 1fr;
+  }
+
+  .proposal-client-info.full-width {
+    grid-column: auto;
+  }
+
+  .proposal-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .proposal-logo-text {
+    font-size: 36px;
+  }
+
+  .total-amount {
+    font-size: 48px;
+  }
+
+  .proposal-total-box {
+    padding: 24px 16px;
+  }
+}
+
+/* ══════════════════════════════
+   PRINT STYLES
+══════════════════════════════ */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .page-bg,
+  .site-header,
+  #formView,
+  .btn-approve,
+  .btn-pdf,
+  .btn-back,
+  .proposal-actions {
+    display: none !important;
+  }
+
+  .view {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: all !important;
+    position: relative !important;
+  }
+
+  .main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .proposal {
+    max-width: 100%;
+  }
+
+  .proposal-header {
+    border-bottom-color: #ddd;
+  }
+
+  .proposal-logo-text {
+    color: #111;
+  }
+
+  .proposal-logo-text span { color: var(--orange); }
+
+  .proposal-custom {
+    color: #888;
+  }
+
+  .proposal-meta { color: #888; }
+  .proposal-meta span { color: var(--orange); }
+
+  .proposal-client-info {
+    background: #f5f5f5 !important;
+  }
+
+  .proposal-client-info::before {
+    background: var(--orange) !important;
+  }
+
+  .client-detail-label { color: #888; }
+  .client-detail-value { color: #111; }
+
+  .quote-table th {
+    background: #f5f5f5 !important;
+    color: #888;
+    border-bottom-color: #ddd;
+  }
+
+  .quote-table td {
+    background: #fff !important;
+    color: #111;
+    border-bottom-color: #eee;
+  }
+
+  .quote-table td:last-child { color: #111; }
+
+  .quote-table tr.total-row td {
+    background: #f5f5f5 !important;
+    border-top-color: var(--orange);
+  }
+
+  .quote-table tr.total-row td:last-child {
+    color: var(--orange);
+  }
+
+  .proposal-total-box {
+    background: var(--orange) !important;
+  }
+
+  .proposal-tagline h2 { color: #111; }
+  .proposal-tagline h2 span { color: var(--orange); }
+
+  .proposal-footer {
+    border-top-color: #ddd;
+  }
+
+  .proposal-footer p { color: #888; }
+
+  .proposal-client-photo {
+    background: #f5f5f5 !important;
+  }
+
+  .quote-section-title { color: var(--orange); }
+
+  @page {
+    margin: 0.75in;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Grid texture -->
+<div class="page-bg"></div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="84" height="84" rx="2" stroke="#ff5c00" stroke-width="3" fill="none"/>
+        <line x1="8" y1="35" x2="92" y2="35" stroke="#ff5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="8" y1="65" x2="92" y2="65" stroke="#ff5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="35" y1="8" x2="35" y2="92" stroke="#ff5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="65" y1="8" x2="65" y2="92" stroke="#ff5c00" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="50" y="60" font-family="Bebas Neue, sans-serif" font-size="32" fill="#f0ece4" text-anchor="middle" letter-spacing="1">FF</text>
+        <rect x="8" y="8" width="12" height="12" fill="#ff5c00"/>
+        <rect x="80" y="8" width="12" height="12" fill="#ff5c00"/>
+        <rect x="8" y="80" width="12" height="12" fill="#ff5c00"/>
+        <rect x="80" y="80" width="12" height="12" fill="#ff5c00"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="name">FORM<span>FIT</span> CUSTOM</div>
+      <div class="tag">3D Printed Tool Inserts</div>
+    </div>
+  </div>
+  <div class="header-tag">Quote Builder v1.0</div>
+</header>
+
+<!-- Main content -->
+<main class="main">
+
+  <!-- ═══════════ FORM VIEW ═══════════ -->
+  <div id="formView" class="view active">
+    <h1 class="form-title">GET YOUR <span>QUOTE</span></h1>
+    <p class="form-subtitle">// Custom 3D-Printed Tool Organizers</p>
+
+    <form id="quoteForm" novalidate>
+
+      <!-- Contact info -->
+      <div class="form-section">
+        <div class="form-section-label">// Client Information</div>
+        <div class="form-row">
+          <div class="field">
+            <label for="clientName">Client Name *</label>
+            <input type="text" id="clientName" placeholder="John Smith" required>
+            <div class="field-error">Name is required</div>
+          </div>
+          <div class="field">
+            <label for="clientEmail">Email *</label>
+            <input type="email" id="clientEmail" placeholder="john@example.com" required>
+            <div class="field-error">Valid email is required</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="clientPhone">Phone</label>
+          <input type="tel" id="clientPhone" placeholder="(555) 123-4567">
+        </div>
+      </div>
+
+      <!-- Tool details -->
+      <div class="form-section">
+        <div class="form-section-label">// Tool Details</div>
+        <div class="field">
+          <label for="toolDesc">Tool Description *</label>
+          <textarea id="toolDesc" placeholder="Describe your tools, toolbox brand/model, and what you need organized..." required></textarea>
+          <div class="field-error">Please describe the tools</div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="material">Material *</label>
+            <select id="material" required>
+              <option value="PLA">PLA — Standard</option>
+              <option value="PLA+">PLA+ — Enhanced</option>
+              <option value="PETG">PETG — Premium</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="color">Color</label>
+            <input type="text" id="color" placeholder="e.g. Black, Orange, Red">
+          </div>
+        </div>
+      </div>
+
+      <!-- Size selection -->
+      <div class="form-section">
+        <div class="form-section-label">// Select Size</div>
+        <div class="size-options">
+          <div class="size-card active" data-size="small">
+            <div class="size-card-name">SMALL</div>
+            <div class="size-card-desc">1–2 Tools</div>
+            <div class="size-card-price">$40</div>
+          </div>
+          <div class="size-card" data-size="medium">
+            <div class="size-card-name">MEDIUM</div>
+            <div class="size-card-desc">5–10 Tools</div>
+            <div class="size-card-price">$72</div>
+          </div>
+          <div class="size-card" data-size="full">
+            <div class="size-card-name">FULL DRAWER</div>
+            <div class="size-card-desc">Full Set</div>
+            <div class="size-card-price">$125</div>
+          </div>
+        </div>
+        <input type="hidden" id="sizeChoice" value="small">
+      </div>
+
+      <!-- Add-ons -->
+      <div class="form-section">
+        <div class="form-section-label">// Add-ons</div>
+        <div class="toggle-row" id="toggleRush">
+          <div class="toggle-info">
+            <span class="toggle-label">Rush Order</span>
+            <span class="toggle-price">+$20 · Priority Queue</span>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+        <div class="toggle-row" id="toggleCAD">
+          <div class="toggle-info">
+            <span class="toggle-label">CAD Design Service</span>
+            <span class="toggle-price">+$35 · Custom STL File</span>
+          </div>
+          <div class="toggle-switch"></div>
+        </div>
+      </div>
+
+      <!-- Photo upload -->
+      <div class="form-section">
+        <div class="form-section-label">// Upload Photo</div>
+        <div class="file-upload" id="fileUpload">
+          <input type="file" id="photoInput" accept="image/*">
+          <div class="file-upload-icon">&#9634;</div>
+          <div class="file-upload-text">Click or drag photo of your tools</div>
+          <div class="file-upload-preview">
+            <img id="photoPreview" src="" alt="Preview">
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="form-section">
+        <div class="form-section-label">// Additional Notes</div>
+        <div class="field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Any special requirements, dimensions, or preferences..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">GENERATE QUOTE</button>
+    </form>
+  </div>
+
+  <!-- ═══════════ PROPOSAL VIEW ═══════════ -->
+  <div id="proposalView" class="view">
+    <div class="proposal">
+
+      <!-- Proposal header -->
+      <div class="proposal-header">
+        <div class="proposal-logo-mark">
+          <div class="proposal-bracket"></div>
+          <div class="proposal-logo-text">FORM<span>FIT</span></div>
+          <div class="proposal-bracket right"></div>
+        </div>
+        <div class="proposal-custom">CUSTOM</div>
+        <div class="proposal-meta">
+          Order <span id="orderId"></span> · <span id="orderDate"></span>
+        </div>
+      </div>
+
+      <!-- Client details + photo -->
+      <div class="proposal-client">
+        <div class="proposal-client-info" id="clientInfoCard">
+          <div class="client-detail">
+            <div class="client-detail-label">Client</div>
+            <div class="client-detail-value" id="pClientName"></div>
+          </div>
+          <div class="client-detail">
+            <div class="client-detail-label">Email</div>
+            <div class="client-detail-value" id="pClientEmail"></div>
+          </div>
+          <div class="client-detail" id="pPhoneRow">
+            <div class="client-detail-label">Phone</div>
+            <div class="client-detail-value" id="pClientPhone"></div>
+          </div>
+          <div class="client-detail">
+            <div class="client-detail-label">Tool Description</div>
+            <div class="client-detail-value" id="pToolDesc"></div>
+          </div>
+        </div>
+        <div class="proposal-client-photo" id="clientPhotoCard">
+          <img id="pPhoto" src="" alt="Tool photo">
+        </div>
+      </div>
+
+      <!-- Services ordered -->
+      <div class="quote-section">
+        <div class="quote-section-title">// Services Ordered</div>
+        <table class="quote-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Details</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody id="servicesBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Quote breakdown -->
+      <div class="quote-section">
+        <div class="quote-section-title">// Quote Breakdown</div>
+        <table class="quote-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Total highlight -->
+      <div class="proposal-total-box">
+        <div class="total-label">Estimated Total</div>
+        <div class="total-amount" id="pTotal"></div>
+        <div class="total-note">Lead time: 5–7 business days</div>
+      </div>
+
+      <!-- Tagline -->
+      <div class="proposal-tagline">
+        <h2>EVERY <span>TOOL</span> HAS A PLACE.</h2>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="proposal-actions">
+        <a href="#" class="btn-approve">APPROVE & PAY</a>
+        <button type="button" class="btn-pdf" onclick="window.print()">DOWNLOAD PDF</button>
+      </div>
+      <div style="text-align:center;">
+        <button type="button" class="btn-back" onclick="showForm()">&larr; Edit Quote</button>
+      </div>
+
+      <!-- Footer -->
+      <div class="proposal-footer">
+        <p>FormFit Custom &middot; formfitcustom.com &middot; 3D Printed &middot; Made to Order</p>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ══════════════════════════════
+   STATE
+══════════════════════════════ */
+let selectedSize = 'small';
+let rushOrder = false;
+let cadDesign = false;
+let uploadedPhoto = null;
+
+/* ══════════════════════════════
+   PRICING DATA
+══════════════════════════════ */
+const SIZES = {
+  small:  { label: 'Small (1–2 Tools)', grams: 150, baseCost: 4,  sellPrice: 40,  shipping: 12 },
+  medium: { label: 'Medium (5–10 Tools)', grams: 275, baseCost: 9,  sellPrice: 72,  shipping: 12 },
+  full:   { label: 'Full Drawer Set',     grams: 400, baseCost: 14, sellPrice: 125, shipping: 18 }
+};
+
+const MATERIAL_MULT = { 'PLA': 1.0, 'PLA+': 1.1, 'PETG': 1.2 };
+
+/* ══════════════════════════════
+   SIZE CARDS
+══════════════════════════════ */
+document.querySelectorAll('.size-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.size-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    selectedSize = card.dataset.size;
+    document.getElementById('sizeChoice').value = selectedSize;
+  });
+});
+
+/* ══════════════════════════════
+   TOGGLES
+══════════════════════════════ */
+document.getElementById('toggleRush').addEventListener('click', function() {
+  this.classList.toggle('active');
+  rushOrder = this.classList.contains('active');
+});
+
+document.getElementById('toggleCAD').addEventListener('click', function() {
+  this.classList.toggle('active');
+  cadDesign = this.classList.contains('active');
+});
+
+/* ══════════════════════════════
+   PHOTO UPLOAD
+══════════════════════════════ */
+document.getElementById('photoInput').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    uploadedPhoto = ev.target.result;
+    document.getElementById('photoPreview').src = uploadedPhoto;
+    document.getElementById('fileUpload').classList.add('has-file');
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ══════════════════════════════
+   FORM VALIDATION
+══════════════════════════════ */
+function validateForm() {
+  let valid = true;
+
+  // Clear previous errors
+  document.querySelectorAll('.field').forEach(f => f.classList.remove('has-error'));
+
+  const name = document.getElementById('clientName');
+  if (!name.value.trim()) {
+    name.closest('.field').classList.add('has-error');
+    valid = false;
+  }
+
+  const email = document.getElementById('clientEmail');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRe.test(email.value.trim())) {
+    email.closest('.field').classList.add('has-error');
+    valid = false;
+  }
+
+  const desc = document.getElementById('toolDesc');
+  if (!desc.value.trim()) {
+    desc.closest('.field').classList.add('has-error');
+    valid = false;
+  }
+
+  return valid;
+}
+
+/* ══════════════════════════════
+   QUOTE CALCULATION
+══════════════════════════════ */
+function calculateQuote() {
+  const material = document.getElementById('material').value;
+  const size = SIZES[selectedSize];
+  const mult = MATERIAL_MULT[material];
+
+  const basePrint = Math.round(size.sellPrice * mult * 100) / 100;
+  const rush = rushOrder ? 20 : 0;
+  const cad = cadDesign ? 35 : 0;
+  const shipping = size.shipping;
+  const total = basePrint + rush + cad + shipping;
+
+  return {
+    size,
+    material,
+    mult,
+    basePrint,
+    rush,
+    cad,
+    shipping,
+    total
+  };
+}
+
+/* ══════════════════════════════
+   GENERATE ORDER ID
+══════════════════════════════ */
+function generateOrderId() {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let id = 'FFC-';
+  for (let i = 0; i < 5; i++) {
+    id += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return id;
+}
+
+/* ══════════════════════════════
+   RENDER PROPOSAL
+══════════════════════════════ */
+function renderProposal(quote) {
+  const name = document.getElementById('clientName').value.trim();
+  const email = document.getElementById('clientEmail').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const toolDesc = document.getElementById('toolDesc').value.trim();
+  const color = document.getElementById('color').value.trim() || 'Default';
+  const notes = document.getElementById('notes').value.trim();
+
+  // Header meta
+  document.getElementById('orderId').textContent = generateOrderId();
+  document.getElementById('orderDate').textContent = new Date().toLocaleDateString('en-US', {
+    year: 'numeric', month: 'long', day: 'numeric'
+  });
+
+  // Client info
+  document.getElementById('pClientName').textContent = name;
+  document.getElementById('pClientEmail').textContent = email;
+
+  if (phone) {
+    document.getElementById('pClientPhone').textContent = phone;
+    document.getElementById('pPhoneRow').style.display = '';
+  } else {
+    document.getElementById('pPhoneRow').style.display = 'none';
+  }
+
+  document.getElementById('pToolDesc').textContent = toolDesc;
+
+  // Photo
+  const photoCard = document.getElementById('clientPhotoCard');
+  const infoCard = document.getElementById('clientInfoCard');
+  if (uploadedPhoto) {
+    document.getElementById('pPhoto').src = uploadedPhoto;
+    photoCard.classList.remove('empty');
+    infoCard.classList.remove('full-width');
+  } else {
+    photoCard.classList.add('empty');
+    infoCard.classList.add('full-width');
+  }
+
+  // Services table
+  const servicesBody = document.getElementById('servicesBody');
+  servicesBody.innerHTML = '';
+
+  const addServiceRow = (item, detail, price) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${item}</td><td>${detail}</td><td>$${price.toFixed(2)}</td>`;
+    servicesBody.appendChild(tr);
+  };
+
+  addServiceRow(
+    '3D Print — ' + quote.size.label,
+    `${quote.material} · ${color} · ~${quote.size.grams}g`,
+    quote.basePrint
+  );
+
+  if (quote.rush) addServiceRow('Rush Order', 'Priority Queue Processing', quote.rush);
+  if (quote.cad) addServiceRow('CAD Design Service', 'Custom STL File Creation', quote.cad);
+  addServiceRow('Shipping', 'Flat rate', quote.shipping);
+
+  // Breakdown table
+  const breakdownBody = document.getElementById('breakdownBody');
+  breakdownBody.innerHTML = '';
+
+  const addBreakdownRow = (desc, amt, isTotal) => {
+    const tr = document.createElement('tr');
+    if (isTotal) tr.classList.add('total-row');
+    tr.innerHTML = `<td>${desc}</td><td>${isTotal ? '' : '$'}${isTotal ? '$' + amt.toFixed(2) : amt.toFixed(2)}</td>`;
+    breakdownBody.appendChild(tr);
+  };
+
+  addBreakdownRow(`Base print (${quote.size.label})`, quote.size.sellPrice);
+  if (quote.mult !== 1.0) {
+    addBreakdownRow(`Material upgrade (${quote.material} × ${quote.mult})`, quote.basePrint - quote.size.sellPrice);
+  }
+  if (quote.rush) addBreakdownRow('Rush order', quote.rush);
+  if (quote.cad) addBreakdownRow('CAD design service', quote.cad);
+  addBreakdownRow('Shipping', quote.shipping);
+  addBreakdownRow('TOTAL', quote.total, true);
+
+  // Total box
+  document.getElementById('pTotal').textContent = '$' + quote.total.toFixed(2);
+}
+
+/* ══════════════════════════════
+   VIEW TRANSITIONS
+══════════════════════════════ */
+function showProposal() {
+  const form = document.getElementById('formView');
+  const prop = document.getElementById('proposalView');
+
+  form.classList.remove('active');
+  setTimeout(() => {
+    prop.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 300);
+}
+
+function showForm() {
+  const form = document.getElementById('formView');
+  const prop = document.getElementById('proposalView');
+
+  prop.classList.remove('active');
+  setTimeout(() => {
+    form.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 300);
+}
+
+/* ══════════════════════════════
+   FORM SUBMIT
+══════════════════════════════ */
+document.getElementById('quoteForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  if (!validateForm()) {
+    // Scroll to first error
+    const firstError = document.querySelector('.field.has-error');
+    if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const quote = calculateQuote();
+  renderProposal(quote);
+  showProposal();
+});
+
+/* ══════════════════════════════
+   CLEAR ERRORS ON INPUT
+══════════════════════════════ */
+document.querySelectorAll('.field input, .field textarea, .field select').forEach(el => {
+  el.addEventListener('input', function() {
+    this.closest('.field').classList.remove('has-error');
+  });
+});
+</script>
+
+</body>
+</html>
